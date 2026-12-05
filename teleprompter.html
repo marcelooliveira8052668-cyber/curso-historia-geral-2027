@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teleprompter de História · 2027</title>
+  <link rel="stylesheet" href="teleprompter.css">
+  <script defer src="textos.js"></script>
+  <script defer src="capitulos.js"></script>
+  <script defer src="roteiros.js"></script>
+  <script defer src="plano-2026.js"></script>
+  <script defer src="imagens-mesopotamia.js"></script>
+  <script defer src="mesopotamia.js"></script>
+  <script defer src="cenas-plano.js"></script>
+  <script defer src="teleprompter.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div><a href="index.html">História em Aula</a><h1>Teleprompter de História</h1>
+    <p>Professor Marcelo Oliveira · História Geral e do Brasil</p>
+    <p>Ensino Fundamental II · Ensino Médio · ENEM</p></div>
+  </header>
+  <main>
+    <section class="settings" aria-label="Escolha do roteiro">
+      <label for="scriptSource">Material
+        <select id="scriptSource">
+          <option value="plano">Plano de aula de 2026 · Texto original</option>
+          <option value="livro">História em Aula 2027 · Roteiros do livro</option>
+        </select>
+      </label>
+      <label for="chapter">Tema
+        <select id="chapter"></select>
+      </label>
+      <label for="segment">Trecho
+        <select id="segment"></select>
+      </label>
+      <label for="speed">Velocidade <output id="speedValue" for="speed"></output>
+        <input id="speed" type="range" min="60" max="220" step="5" value="125">
+      </label>
+      <label for="fontSize">Tamanho do texto <output id="fontValue" for="fontSize"></output>
+        <input id="fontSize" type="range" min="22" max="58" step="2" value="34">
+      </label>
+    </section>
+    <section class="studio" aria-label="Área de leitura">
+      <div class="controls">
+        <button id="play" class="primary">Iniciar rolagem</button>
+        <button id="reset">Voltar ao início</button>
+        <button id="mirror" aria-pressed="false">Espelhar texto</button>
+        <button id="fullScreen">Tela cheia</button>
+      </div>
+      <div class="settings slideSettings" aria-label="Imagens do vídeo">
+        <label for="imageChapter">Imagens para o vídeo
+          <select id="imageChapter">
+            <option value="">Escolha as imagens</option>
+            <option value="mesopotamia">Mesopotâmia · sequência da narrativa</option>
+            <option value="plano-ilustrado">Sequência ilustrada deste texto</option>
+          </select>
+        </label>
+        <label for="imageFiles">Ou use suas imagens
+          <input id="imageFiles" type="file" accept="image/*" multiple>
+        </label>
+      </div>
+      <div class="controls">
+        <button id="previousImage" disabled>Imagem anterior</button>
+        <button id="nextImage" disabled>Próxima imagem</button>
+        <label><input id="autoImages" type="checkbox" checked> Trocar com a rolagem</label>
+      </div>
+      <p id="imageStatus" role="status">Escolha as imagens para o vídeo.</p>
+      <div class="controls">
+        <button id="record" class="primary" disabled>Gravar imagens e voz</button>
+        <button id="stop" disabled>Encerrar gravação</button>
+        <a id="saveVideo" class="button" hidden>Baixar vídeo</a>
+      </div>
+      <p id="recordStatus" role="status">A gravação usa o microfone. Na sua tela, o roteiro aparece sobre as imagens para ajudar na leitura.</p>
+      <p id="estimate"></p>
+      <div class="stage">
+        <canvas id="slide" width="1280" height="720" hidden aria-label="Prévia da imagem do vídeo"></canvas>
+        <div id="screen" class="screen" tabindex="0" aria-label="Roteiro para leitura"
+          aria-describedby="shortcuts"></div>
+      </div>
+      <progress id="progress" max="100" value="0" aria-label="Percurso da leitura"></progress>
+      <p id="shortcuts">No roteiro: <kbd>Espaço</kbd> inicia ou pausa; <kbd>Home</kbd> volta ao início. Você também pode arrastar a página de leitura.</p>
+    </section>
+    <section class="production" aria-label="Apoio à gravação">
+      <div>
+        <h2>Meu roteiro</h2>
+        <p>Se quiser deixar a fala ainda mais com a sua cara, edite antes de gravar. As alterações ficam nesta sessão.</p>
+        <details id="editor">
+          <summary>Editar o que vou falar</summary>
+          <label class="visually-hidden" for="scriptEdit">Texto falado</label>
+          <textarea id="scriptEdit" rows="9"></textarea>
+          <button id="restore">Restaurar roteiro original</button>
+        </details>
+        <div class="controls">
+          <button id="copy">Copiar roteiro</button>
+          <button id="download">Baixar como texto</button>
+        </div>
+        <p id="copyStatus" role="status"></p>
+      </div>
+      <div id="imagePanel" hidden>
+        <h2>Sequência visual e fontes das imagens</h2>
+        <p>Veja as legendas, os créditos e as fichas das figuras usadas no vídeo.</p>
+        <div id="visualNotes"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

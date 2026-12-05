@@ -6,6 +6,13 @@ Abra index.html no navegador. Mantenha esse arquivo junto dos arquivos .js e .cs
 e das pastas imagens/ e pdf/. O livro funciona sem servidor, instalação ou
 internet. Use conexão apenas ao abrir as referências oficiais e fichas de acervo.
 
+TELEPROMPTER DO PLANO DE AULA DE 2026
+Abra teleprompter.html ou use o link no menu do livro. Escolha um tema para ver
+o texto completo e a sequência visual. Em “Gravar imagens e voz”, autorize o
+microfone e inicie a rolagem. O vídeo salva as figuras e a narração.
+Para usar o teleprompter offline, mantenha também a pasta cenas-video/ junto
+dos arquivos HTML e JavaScript.
+
 LIVROS DO ESTUDANTE
 O sumário está organizado por ano e bimestre. A versão do 6º ao 9º ano reúne
 capítulos de acordo com os temas trabalhados em cada ano. O volume do Ensino
