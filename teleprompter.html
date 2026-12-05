@@ -26,6 +26,7 @@
         <select id="scriptSource">
           <option value="plano">Plano de aula de 2026 · Texto original</option>
           <option value="livro">História em Aula 2027 · Roteiros do livro</option>
+          <option value="proprio">Meu próprio texto</option>
         </select>
       </label>
       <label for="chapter">Tema
@@ -43,6 +44,7 @@
     </section>
     <section class="studio" aria-label="Área de leitura">
       <div class="controls">
+        <button id="customScript">Escrever ou colar meu texto</button>
         <button id="play" class="primary">Iniciar rolagem</button>
         <button id="reset">Voltar ao início</button>
         <button id="mirror" aria-pressed="false">Espelhar texto</button>
@@ -66,15 +68,17 @@
         <label><input id="autoImages" type="checkbox" checked> Trocar com a rolagem</label>
       </div>
       <p id="imageStatus" role="status">Escolha as imagens para o vídeo.</p>
-      <div class="controls">
+      <div class="controls" id="gravacao">
         <button id="record" class="primary" disabled>Gravar imagens e voz</button>
+        <button id="recordCamera">Gravar com meu rosto</button>
         <button id="stop" disabled>Encerrar gravação</button>
         <a id="saveVideo" class="button" hidden>Baixar vídeo</a>
       </div>
-      <p id="recordStatus" role="status">A gravação usa o microfone. Na sua tela, o roteiro aparece sobre as imagens para ajudar na leitura.</p>
+      <p id="recordStatus" role="status">Escolha gravar as figuras com sua voz ou gravar com a câmera. O roteiro aparece só na sua tela.</p>
       <p id="estimate"></p>
       <div class="stage">
         <canvas id="slide" width="1280" height="720" hidden aria-label="Prévia da imagem do vídeo"></canvas>
+        <video id="cameraPreview" autoplay muted playsinline hidden aria-label="Prévia da câmera"></video>
         <div id="screen" class="screen" tabindex="0" aria-label="Roteiro para leitura"
           aria-describedby="shortcuts"></div>
       </div>
@@ -88,8 +92,9 @@
         <details id="editor">
           <summary>Editar o que vou falar</summary>
           <label class="visually-hidden" for="scriptEdit">Texto falado</label>
-          <textarea id="scriptEdit" rows="9"></textarea>
+          <textarea id="scriptEdit" rows="9" placeholder="Escreva ou cole aqui o texto que você quer ler."></textarea>
           <button id="restore">Restaurar roteiro original</button>
+          <a class="button" href="#gravacao">Voltar para a gravação</a>
         </details>
         <div class="controls">
           <button id="copy">Copiar roteiro</button>

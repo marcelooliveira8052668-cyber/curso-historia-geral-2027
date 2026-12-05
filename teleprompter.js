@@ -6,10 +6,12 @@ const chapter = $('chapter');
 const segment = $('segment');
 const screen = $('screen');
 const editor = $('scriptEdit');
+const customScript = $('customScript');
 const speed = $('speed');
 const fontSize = $('fontSize');
 const play = $('play');
 const slide = $('slide');
+const cameraPreview = $('cameraPreview');
 const slideContext = slide.getContext('2d');
 const imageChapter = $('imageChapter');
 const imageFiles = $('imageFiles');
@@ -18,6 +20,7 @@ const nextImage = $('nextImage');
 const autoImages = $('autoImages');
 const imageStatus = $('imageStatus');
 const record = $('record');
+const recordCamera = $('recordCamera');
 const stop = $('stop');
 const videoLink = $('saveVideo');
 const recordStatus = $('recordStatus');
@@ -38,6 +41,7 @@ let imageLoad = 0;
 let marcasDeImagem = [];
 let frameTimer = 0;
 let recordingPending = false;
+let pedidoDeGravacao = 0;
 
 function selectedId() {
   return Number(chapter.value);
@@ -51,11 +55,26 @@ function usandoPlano() {
   return scriptSource.value === 'plano';
 }
 
+function usandoTextoProprio() {
+  return scriptSource.value === 'proprio';
+}
+
 function usandoNarrativaMesopotamia() {
   return usandoPlano() && PLANO_DE_AULA_2026[selectedId()-1]?.[0] === TITULO_MESOPOTAMIA;
 }
 
 function carregarTemas(id, parte) {
+  const proprio = usandoTextoProprio();
+  chapter.closest('label').hidden = proprio;
+  segment.closest('label').hidden = proprio;
+  $('restore').hidden = proprio;
+  if (proprio) {
+    chapter.replaceChildren();
+    segment.replaceChildren();
+    trocarRoteiro();
+    sugerirImagens();
+    return;
+  }
   const temas = usandoPlano() ? PLANO_DE_AULA_2026 : ABERTURAS_DE_HISTORIA;
   chapter.replaceChildren();
   temas.forEach(([titulo], i) => {
@@ -91,6 +110,7 @@ function textoFalado(text) {
 }
 
 function roteiroOriginal() {
+  if (usandoTextoProprio()) return '';
   const id = selectedId();
   const parte = Number(segment.value);
   if (usandoPlano()) {
@@ -224,7 +244,7 @@ function marcarTrechos() {
 }
 
 function atualizarImagemPelaLeitura(percurso) {
-  if (!autoImages.checked || images.length < 2) return;
+  if (!autoImages.checked || images.length < 2 || !cameraPreview.hidden) return;
   if (!marcasDeImagem.length) {
     mostrarImagem(Math.min(images.length-1, Math.floor(percurso*images.length)));
     return;
@@ -295,6 +315,7 @@ function alternarRolagem() {
 }
 
 function nomeDoArquivo() {
+  if (usandoTextoProprio()) return 'teleprompter-meu-texto';
   const temas = usandoPlano() ? PLANO_DE_AULA_2026 : ABERTURAS_DE_HISTORIA;
   const [title] = temas[selectedId()-1];
   const clean = title.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
@@ -320,11 +341,14 @@ function pararCaptura() {
   clearInterval(frameTimer);
   stream?.getTracks().forEach(track=>track.stop());
   stream = null;
+  cameraPreview.srcObject = null;
+  cameraPreview.hidden = true;
 }
 
 function atualizarGravacao() {
   const ocupada = recordingPending || Boolean(recorder);
   record.disabled = ocupada || !images.length;
+  recordCamera.disabled = customScript.disabled = ocupada;
   imageChapter.disabled = imageFiles.disabled = scriptSource.disabled = chapter.disabled = segment.disabled = ocupada;
 }
 
@@ -358,10 +382,13 @@ function mostrarImagem(index) {
 }
 
 function atualizarNavegacaoImagens(mensagem) {
-  previousImage.disabled = imageIndex <= 0;
-  nextImage.disabled = imageIndex >= images.length-1;
-  slide.hidden = !images.length;
-  imageStatus.textContent = mensagem ?? `Imagem ${imageIndex+1} de ${images.length} · ${images[imageIndex].title}`;
+  const comCamera = !cameraPreview.hidden;
+  previousImage.disabled = comCamera || imageIndex <= 0;
+  nextImage.disabled = comCamera || imageIndex >= images.length-1;
+  slide.hidden = comCamera || !images.length;
+  imageStatus.textContent = mensagem ?? (images.length
+    ? `Imagem ${imageIndex+1} de ${images.length} · ${images[imageIndex].title}`
+    : 'Escolha as imagens para o vídeo.');
   atualizarGravacao();
 }
 
@@ -463,27 +490,39 @@ function sugerirImagens() {
   if (imageFiles.files.length) return;
   if (usandoNarrativaMesopotamia()) imageChapter.value = 'mesopotamia';
   else if (cenas.length) imageChapter.value = 'plano-ilustrado';
-  else imageChapter.value = usandoPlano() ? '' : chapter.value;
+  else imageChapter.value = scriptSource.value === 'livro' ? chapter.value : '';
   carregarImagensDoLivro();
 }
 
-async function gravar() {
-  if (!images.length || recordingPending || recorder) return;
-  if (!navigator.mediaDevices?.getUserMedia || !slide.captureStream || typeof MediaRecorder === 'undefined') {
+async function gravar(comCamera = false) {
+  if (recordingPending || recorder || (!comCamera && !images.length)) return;
+  if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined' || (!comCamera && !slide.captureStream)) {
     recordStatus.textContent = 'A gravação não está disponível neste navegador. Experimente Chrome ou Edge.';
     return;
   }
+  const pedido = ++pedidoDeGravacao;
+  const aparelhos = comCamera ? 'a câmera e o microfone' : 'o microfone';
   recordingPending = true;
   atualizarGravacao();
-  recordStatus.textContent = 'Aguardando permissão para usar o microfone…';
-  let microfone;
+  recordStatus.textContent = `Aguardando permissão para usar ${aparelhos}…`;
+  let midia;
   try {
-    microfone = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
-    stream = slide.captureStream(12);
-    microfone.getAudioTracks().forEach(track => stream.addTrack(track));
-    const mimeType = ['video/webm;codecs=vp8,opus', 'video/mp4', 'video/webm'].find(type=>MediaRecorder.isTypeSupported(type));
+    midia = await navigator.mediaDevices.getUserMedia({
+      audio: true,
+      video: comCamera ? { facingMode: 'user', width: { ideal: 1280 } } : false,
+    });
+    if (pedido !== pedidoDeGravacao) {
+      midia.getTracks().forEach(track => track.stop());
+      return;
+    }
+    stream = comCamera ? midia : slide.captureStream(12);
+    if (!comCamera) midia.getAudioTracks().forEach(track => stream.addTrack(track));
+    const formatos = comCamera
+      ? ['video/mp4', 'video/webm;codecs=vp8,opus', 'video/webm']
+      : ['video/webm;codecs=vp8,opus', 'video/mp4', 'video/webm'];
+    const mimeType = formatos.find(type=>MediaRecorder.isTypeSupported(type));
     recorder = new MediaRecorder(stream, mimeType ? { mimeType } : {});
-    const filename = nomeDoArquivo();
+    const filename = nomeDoArquivo() + (comCamera ? '-camera' : '');
     const chunks = [];
     const session = recorder;
     session.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
@@ -494,7 +533,7 @@ async function gravar() {
       const type = session.mimeType || chunks[0]?.type || 'video/webm';
       pararCaptura();
       recorder = null;
-      atualizarGravacao();
+      atualizarNavegacaoImagens();
       stop.disabled = true;
       if (!chunks.length) {
         recordStatus.textContent = 'Nenhum vídeo foi gerado. Tente gravar por alguns segundos.';
@@ -508,24 +547,51 @@ async function gravar() {
       recordStatus.textContent = 'Gravação pronta. Baixe o vídeo antes de fechar a página.';
     };
     recorder.start(1000);
-    desenharImagem();
-    frameTimer = setInterval(desenharImagem, 1000 / 12);
+    if (comCamera) {
+      cameraPreview.srcObject = stream;
+      cameraPreview.hidden = false;
+      atualizarNavegacaoImagens();
+    } else {
+      desenharImagem();
+      frameTimer = setInterval(desenharImagem, 1000 / 12);
+    }
     stop.disabled = false;
-    recordStatus.textContent = 'Gravando imagens e voz. Inicie a rolagem ou troque as imagens pelos botões.';
+    recordStatus.textContent = comCamera
+      ? 'Gravando com a câmera. Inicie a rolagem para ler o roteiro sobre a prévia.'
+      : 'Gravando imagens e voz. Inicie a rolagem ou troque as imagens pelos botões.';
   } catch (error) {
+    if (pedido !== pedidoDeGravacao) return;
     pararCaptura();
-    microfone?.getTracks().forEach(track => track.stop());
+    midia?.getTracks().forEach(track => track.stop());
     recorder = null;
+    atualizarNavegacaoImagens();
     recordStatus.textContent = error.name === 'NotAllowedError'
-      ? 'O acesso ao microfone não foi autorizado.'
-      : 'Não foi possível iniciar o vídeo. Confira se o microfone está conectado e disponível.';
+      ? `Não foi autorizado usar ${aparelhos}.`
+      : `Não foi possível iniciar o vídeo. Confira se o navegador pode usar ${aparelhos}.`;
   } finally {
-    recordingPending = false;
-    atualizarGravacao();
+    if (pedido === pedidoDeGravacao) {
+      recordingPending = false;
+      atualizarGravacao();
+    }
   }
 }
 
-scriptSource.onchange = () => carregarTemas();
+function abrirEditorDeTexto() {
+  $('editor').open = true;
+  editor.focus();
+}
+
+scriptSource.onchange = () => {
+  carregarTemas();
+  if (usandoTextoProprio()) abrirEditorDeTexto();
+};
+customScript.onclick = () => {
+  if (!usandoTextoProprio()) {
+    scriptSource.value = 'proprio';
+    carregarTemas();
+  }
+  abrirEditorDeTexto();
+};
 chapter.onchange = () => {
   atualizarSegmentos();
   sugerirImagens();
@@ -587,7 +653,8 @@ imageFiles.onchange = () => {
 };
 previousImage.onclick = () => { autoImages.checked = false; mostrarImagem(imageIndex-1); };
 nextImage.onclick = () => { autoImages.checked = false; mostrarImagem(imageIndex+1); };
-record.onclick = gravar;
+record.onclick = () => gravar();
+recordCamera.onclick = () => gravar(true);
 stop.onclick = () => {
   if (recorder?.state === 'recording') {
     stop.disabled = true;
@@ -595,6 +662,11 @@ stop.onclick = () => {
   }
 };
 window.addEventListener('pagehide', () => {
+  pedidoDeGravacao++;
+  if (recordingPending) {
+    recordingPending = false;
+    atualizarGravacao();
+  }
   if (recorder?.state === 'recording') recorder.stop();
   pararCaptura();
   if (videoUrl) URL.revokeObjectURL(videoUrl);

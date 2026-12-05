@@ -8,8 +8,11 @@ internet. Use conexão apenas ao abrir as referências oficiais e fichas de acer
 
 TELEPROMPTER DO PLANO DE AULA DE 2026
 Abra teleprompter.html ou use o link no menu do livro. Escolha um tema para ver
-o texto completo e a sequência visual. Em “Gravar imagens e voz”, autorize o
-microfone e inicie a rolagem. O vídeo salva as figuras e a narração.
+o texto completo e a sequência visual. Use “Gravar imagens e voz” para narrar
+as figuras ou “Gravar com meu rosto” para usar a câmera frontal. Autorize os
+dispositivos pedidos pelo navegador e inicie a rolagem. O roteiro serve apenas
+para leitura; ele não aparece no vídeo salvo.
+Use “Escrever ou colar meu texto” para gravar um roteiro de sua escolha.
 Para usar o teleprompter offline, mantenha também a pasta cenas-video/ junto
 dos arquivos HTML e JavaScript.
 
