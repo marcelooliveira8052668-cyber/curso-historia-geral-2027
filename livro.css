@@ -1,0 +1,209 @@
+:root {
+  --book-serif: Georgia, "Times New Roman", serif;
+  --book-gold: #eec17e;
+}
+
+.brandmark { font: 700 30px/1 var(--book-serif); }
+.sidebar nav { margin-top: 38px; }
+.navbtn { min-height: 44px; }
+.navbtn.active { box-shadow: inset 3px 0 var(--book-gold); }
+.bookcover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(130px, 28%);
+  align-items: center;
+  min-height: 380px;
+  padding: clamp(24px, 6vw, 72px);
+  border-radius: 20px;
+  background: #11343b;
+  color: #fffdf7;
+}
+.bookcover h1 { margin: 12px 0; font: 700 clamp(44px, 8vw, 112px)/.94 var(--book-serif); }
+.bookcover .actions { margin-bottom: 0; }
+.bookcover .primary { background: var(--book-gold); color: #132f33; }
+.bookkicker { color: var(--book-gold); font-size: .8rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+.coverauthor { color: #d9e4e0; font-size: .95rem; }
+.coverart {
+  display: grid;
+  justify-items: center;
+  padding: 14% 10%;
+  color: var(--book-gold);
+  border: 1px solid currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: -7px;
+}
+.coverart span:first-child { font: 700 clamp(70px, 12vw, 170px)/1 var(--book-serif); }
+.coverart span:last-child { font: 700 1.1rem var(--book-serif); letter-spacing: .28em; }
+
+.volumes, .curriculumgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
+}
+.volumes button { display: grid; gap: 4px; text-align: left; min-height: 78px; }
+.volumes strong { font: 700 1.2rem var(--book-serif); }
+.volumes span { color: var(--soft); font-size: .92rem; }
+.volumes button:hover, .tocopen:hover { background: var(--shade); }
+.tocsection { margin: 24px 0; }
+.tocsection h2 { margin-bottom: 8px; font: 700 1.35rem var(--book-serif); }
+.toclist { margin: 0; padding: 0; list-style: none; }
+.toclist li { display: flex; align-items: center; gap: 6px; border-top: 1px solid var(--line); }
+.tocopen {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 8px;
+  color: var(--ink);
+  border: 0;
+  text-align: left;
+  background: transparent;
+}
+.tocopen small { display: block; color: var(--soft); }
+.tocnumber { font: 700 1.2rem var(--book-serif); color: var(--accent); }
+.toclist .favbtn { min-width: 44px; min-height: 44px; }
+
+.chapterlinks { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; margin-bottom: 22px; }
+.chapterlinks a { display: inline-block; padding: 8px 0; }
+.chapterlinks a:hover { text-decoration-thickness: 2px; }
+.chapterlead { padding: 18px 22px; border-inline-start: 4px solid var(--accent); background: var(--shade); border-radius: 0 12px 12px 0; }
+.chapterlead h2, .curriculumgrid h3 { margin-top: 0; }
+.chapterlead p:last-child { margin-bottom: 0; }
+.visualchapter { margin-block: 28px; }
+.figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.bookfigure {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+.bookfigure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  padding: 4px;
+  background: #eeece5;
+}
+.bookfigure figcaption { padding: 11px 12px 13px; font-size: .91rem; line-height: 1.5; overflow-wrap: anywhere; }
+.bookfigure small { display: block; margin-top: 6px; color: var(--soft); font-size: .82rem; }
+.fulltext { color: var(--ink); background: var(--paper); border-color: var(--line); }
+.fulltext .reading { font-family: var(--book-serif); font-size: clamp(1.02rem, 1.6vw, 1.16rem); }
+.curriculumgrid article { padding: 15px 18px; background: var(--shade); border-radius: 12px; }
+.reading-practice, .chapterreview { margin-top: 26px; }
+.print-document { display: none; }
+.page-ref { color: var(--soft); font-size: .85rem; font-weight: 700; }
+.didactic-text { max-width: 76ch; }
+.didactic-text h3 { font-family: var(--book-serif); font-size: 1.22rem; }
+.chapter-term { margin-top: 18px; }
+.volume-download { margin: 5px 0 14px; }
+.assessment-tools { margin: 12px 0 22px; }
+.assessment-tools button { margin: 4px; }
+.assessment-preview { overflow: auto; }
+.a4-sheet {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 188mm);
+  min-height: 271mm;
+  margin: 0 auto 16px;
+  padding: 10mm;
+  color: #172c31;
+  background: #fff;
+  border: 1px solid #d6dedd;
+  font: 11pt/1.38 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.sheet-header, .sheet-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #23464d;
+  font-size: 9pt;
+  font-weight: 700;
+}
+.sheet-header { padding-bottom: 5px; border-bottom: 1px solid #9fb8b7; }
+.sheet-footer { padding-top: 5px; margin-top: auto; border-top: 1px solid #9fb8b7; }
+.sheet-footer b { min-width: 20px; text-align: right; }
+.sheet-body h1 { margin: 12px 0 2px; font: 700 23pt/1.08 var(--book-serif); color: #12343b; }
+.sheet-body h2 { margin: 12px 0 5px; font: 700 14pt/1.15 var(--book-serif); }
+.sheet-body h3 { margin: 9px 0 3px; font-size: 11pt; }
+.sheet-body p { margin: 5px 0 8px; }
+.sheet-subtitle { font-weight: 700; color: #375b62; margin-bottom: 10px !important; }
+.sheet-cover { margin: 16mm 0; }
+.sheet-cover h1 { font-size: 52pt; }
+.sheet-cover p { margin: 10px 0; }
+.sheet-sources { font-size: 10pt; }
+.sheet-toc { margin-top: 14px; width: 100%; border-collapse: collapse; font-size: 10.4pt; }
+.sheet-toc th, .sheet-toc td { padding: 5px; text-align: left; border-bottom: 1px solid #d8e1e0; }
+.sheet-toc th[scope="row"] { font-weight: 500; }
+.bim-index { display: flex; flex-wrap: wrap; gap: 8px 25px; font-size: 10pt; }
+.paper-intro { padding: 8px 10px; margin: 8px 0; background: #edf5f2; border-left: 3px solid #476e6b; }
+.paper-note { padding-block: 5px; border-top: 1px solid #d8e1e0; font-size: 10pt; }
+.paper-questions { font-size: 10.5pt; }
+.paper-question { margin-bottom: 8px; }
+.paper-question ol { padding-left: 24px; margin: 4px 0 6px; }
+.paper-question h3 { color: #24464b; }
+.paper-question p { white-space: pre-line; }
+.response-lines { height: 14mm; border-top: 1px solid #9eafae; border-bottom: 1px solid #9eafae; margin: 7mm 0 2mm; }
+.assessment-visual .bookfigure { float: left; width: 62mm; margin: 0 12px 4px 0; }
+.assessment-visual .bookfigure img { max-height: 36mm; }
+.assessment-visual .response-lines { clear: both; }
+.bim-prova { margin: 8px 0; padding-top: 4px; border-top: 1px solid #d8e1e0; }
+.bim-bncc { font-size: 8.5pt; font-weight: 650; }
+.a4-sheet .figures { gap: 9px; }
+.a4-sheet .bookfigure img { max-height: 40mm; }
+.a4-sheet .bookfigure figcaption { padding: 6px; font-size: 9.5pt; line-height: 1.3; }
+.a4-sheet .bookfigure small { font-size: 8.2pt; }
+.a4-sheet .reading-practice { margin-top: 8px; }
+.a4-sheet .curriculumgrid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.a4-sheet .curriculumgrid article { padding: 7px; border-radius: 0; }
+.a4-sheet .curriculumgrid h3 { margin: 0; }
+body.dark { --accent: #92d6c7; }
+body.dark .primary { color: #11282c; }
+body.dark .bookcover .primary { background: var(--book-gold); }
+.a4-sheet .bookfigure { color: #172c31; background: #fff; }
+.a4-sheet .bookfigure small { color: #344c50; }
+.a4-sheet .curriculumgrid article { color: #172c31; background: #edf5f2; }
+a:focus-visible { outline: 3px solid #e5b563; outline-offset: 2px; }
+
+@media (max-width: 850px) {
+  .sidebar { visibility: hidden; }
+  .sidebar.open { visibility: visible; }
+}
+@media screen and (max-width: 650px) {
+  .bookcover { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .coverart { display: none; }
+  .figures { grid-template-columns: minmax(0, 1fr); }
+  .bookfigure img { max-height: 350px; }
+  .chapterlinks { gap: 4px 14px; }
+}
+@media print {
+  @page { size: A4; margin: 11mm; }
+  body { --ink: #000; --soft: #303030; --line: #bbb; --accent: #222; --paper: #fff; --shade: #eee; }
+  body.printing-book .app { display: none !important; }
+  body.printing-book .print-document { display: block; }
+  .a4-sheet {
+    width: 100%;
+    min-height: 274mm;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    break-inside: avoid;
+    print-color-adjust: exact;
+  }
+  .a4-sheet + .a4-sheet { break-before: page; }
+  .bookcover { background: #fff !important; color: #000; padding: 0; min-height: 0; }
+  .coverart, .volumes, .back { display: none; }
+  .coverauthor, .bookkicker { color: #000; }
+  .bookfigure { break-inside: avoid; border-radius: 0; }
+  .bookfigure img { max-height: 48mm; background: #fff; }
+  .bookfigure figcaption { padding: 5px; font-size: 9pt; }
+  .bookfigure small { font-size: 8pt; }
+  .chapterlead, .curriculumgrid article { background: #fff !important; border: 1px solid #bbb; }
+  .curriculumgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .curriculumgrid article { break-inside: avoid; }
+  .fulltext .reading { font-size: 11pt; }
+  h2, h3 { break-after: avoid; }
+  .paper-question, .sheet-toc tr { break-inside: avoid; }
+}
